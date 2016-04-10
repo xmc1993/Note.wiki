@@ -14,3 +14,17 @@
 
 ## 阻塞队列和生产者消费者模式
 * 完美解决生产者消费者问题——BlockingQueue  
+* BlockingQueue有三种实现ArrayBlockingQueue、LinkedBlockingQueue、SynchronousQueue
+* SynchronousQueue与其他的队列不同，它维护一组线程，这些线程在等待把元素加入或者移出队列。直接将生产者的产物交给消费者处理，而不存在中间的存取状态。put和take会一直阻塞，仅当有足够多的消费者，并且总是有一个消费者准备好获取交付的工作时，才适合使用同步队列。
+
+`public class FileCrawler implements Runnable(){
+    private final BlockingQueue<File> fileQueue;
+    private final FileFilter fileFilter;
+    private final File root;
+    ...
+    public void run(){
+        try{crawl(root);
+        }catch(InterruptedException e){
+                 
+            }
+    }`
